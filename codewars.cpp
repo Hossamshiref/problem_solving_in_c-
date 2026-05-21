@@ -1,16 +1,17 @@
 #include <iostream>
-#include <vector>
+#include <array>
 using namespace std;
-int sum(const vector<int> &nums) {
-  int answer=0;
-  for(auto i:nums)
+int points( array<string, 10> games) 
 {
-    answer+=i;
-}
-    return answer;
+int point=0;
+  for(auto i:games)
+    {
+    i[0]>i[2]?point+=3:i[0]==i[2]?point+=1:point+=0;
+  }
+  return point;
 }
 int main()
 {
-    cout <<sum({10,29,7});
+    cout <<points({"1:0","2:0","3:0","4:0","2:1","1:3","1:4","2:3","2:2","3:4"});
     return 0;
 }
